@@ -156,9 +156,34 @@ const seedTripsTable = async () => {
     })
 }
 
-seedTripsTable()
-createActivitiesTable()
-createDestinationsTable()
-createTripsDestinationsTable()
-createUsersTable()
-createTripsUsersTable()
+const dropTables = async () => {
+    const tables = [
+        'trips_users',       // Depends on 'trips' and 'users'
+        'trips_destinations', // Depends on 'trips' and 'destinations'
+        'activities',        // Depends on 'trips'
+        'users',             // Parent table
+        'destinations',      // Parent table
+        'trips'              // Parent table
+    ];
+
+    for (const table of tables) {
+        const dropTableQuery = `
+            DROP TABLE IF EXISTS ${table};
+        `;
+
+        try {
+            const res = await pool.query(dropTableQuery);
+            console.log(`🎉${table} table dropped successfully`);
+        } catch (err) {
+            console.log(`⚠️ Error dropping ${table}:`, err);
+        }
+    }
+};
+
+await dropTables()
+await seedTripsTable();
+await createDestinationsTable();
+await createActivitiesTable();
+await createTripsDestinationsTable();
+await createUsersTable();
+await createTripsUsersTable();
