@@ -15,10 +15,14 @@ const App = () => {
   
   const [trips, setTrips] = useState([]);
   const [destinations, setDestinations] = useState([]);
-
+  //dependcy array empty only happens once when we render
   useEffect(() => {
-
-
+    const fetchTrips = async() =>{
+      const response = await fetch("/trips")
+      const data = await response.json()
+      setTrips(data)
+    }
+    fetchTrips();
   }, []);
 
   // Sets up routes
